@@ -1,4 +1,4 @@
--- Switch product embeddings from Gemini (768-dim, via the old Lovable AI
+-- Switch product embeddings from the previous 768-dimensional Gemini provider
 -- gateway) to Amazon Nova 2 Multimodal Embeddings (1024-dim, via Bedrock).
 -- product_embeddings.embedding is the only embedding column the live
 -- matching functions (find_best_product_match, batch_match_products)

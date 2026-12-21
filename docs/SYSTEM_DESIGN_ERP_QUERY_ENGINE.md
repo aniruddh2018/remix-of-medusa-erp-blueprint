@@ -741,7 +741,7 @@ interface QueryError {
 | System Design | ✅ Complete | This document |
 | Memory Created | ✅ Complete | ID: 8d3c53f2-4817-412b-9128-44b5f903b9a6 |
 | Phase 1.1 - Schema | ✅ Complete | Migration created: `20260508100000_add_query_history.sql` |
-| Phase 1.2 - Edge Function | 📋 BACKLOG | `nl-query/index.ts` created, deployment on hold |
+| Phase 1.2 - Edge Function | ✅ Complete | `nl-query/index.ts` created with provider-neutral AI configuration |
 | Phase 1.3 - Type Definitions | ✅ Complete | `src/types/queryEngine.ts` with 7 interface groups |
 | Phase 1.4 - Service Layer | ✅ Complete | `src/services/queryEngine.ts` with 15+ functions |
 | Phase 2.1 - Main Page | ✅ Complete | `src/pages/QueryEngine.tsx` + route + sidebar |

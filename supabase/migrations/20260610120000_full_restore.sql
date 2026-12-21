@@ -1,5 +1,5 @@
 -- ============================================================================
--- Consolidated "bring Lovable Cloud DB to parity with project code" restore
+-- Consolidated database restore bringing the schema to parity with project code
 -- (superseded — see note below)
 -- ============================================================================
 -- This file was a one-shot catch-up script: a straight concatenation of 27

@@ -19,7 +19,7 @@ End-to-end manual test script. Follow steps in order. Each step has an **Action*
 |---|--------|----------|-----|
 | 0.1 | Open the preview URL in a fresh incognito window | Landing page loads, no console errors | |
 | 0.2 | Open DevTools → Console & Network tabs, keep them open for the whole run | No red errors on landing | |
-| 0.3 | Confirm `/robots.txt` and `<title>` are app-specific (not "Lovable App") | Real title + description in `<head>` | |
+| 0.3 | Confirm `/robots.txt` and `<title>` are app-specific | Real title + description in `<head>` | |
 
 ---
 

@@ -324,7 +324,7 @@ function vPayment(i: any): Ok<any> | Err {
 
 // ───────────────────────── Gateway ─────────────────────────
 async function callGateway(apiKey: string, messages: any[]) {
-  const res = await fetch("https://ai.gateway.lovable.dev/v1/chat/completions", {
+  const res = await fetch("https://api.fireworks.ai/inference/v1/chat/completions", {
     method: "POST",
     headers: { Authorization: `Bearer ${apiKey}`, "Content-Type": "application/json" },
     body: JSON.stringify({ model: MODEL, messages, tools, tool_choice: "auto", temperature: 0.2 }),
@@ -682,7 +682,7 @@ Deno.serve(async (req) => {
   const SUPABASE_URL = Deno.env.get("SUPABASE_URL")!;
   const ANON = Deno.env.get("SUPABASE_ANON_KEY")!;
   const SERVICE = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!;
-  const LOVABLE = Deno.env.get("LOVABLE_API_KEY");
+  const FIREWORKS_API_KEY = Deno.env.get("FIREWORKS_API_KEY");
 
   const userClient = createClient(SUPABASE_URL, ANON, { global: { headers: { Authorization: authHeader } } });
   const admin = createClient(SUPABASE_URL, SERVICE);
@@ -750,7 +750,7 @@ Deno.serve(async (req) => {
 
   // ─── chat ───
   if (action !== "chat") return json({ error: "Unknown action" }, 400);
-  if (!LOVABLE) return json({ error: "LOVABLE_API_KEY not configured" }, 500);
+  if (!FIREWORKS_API_KEY) return json({ error: "FIREWORKS_API_KEY not configured" }, 500);
 
   let conversation_id = body.conversation_id as string | undefined;
   const userText: string = String(body.message || "").trim();
@@ -813,7 +813,7 @@ STRICT RULES — follow these every turn:
   for (let step = 0; step < MAX_STEPS; step++) {
     let resp: any;
     try {
-      resp = await callGateway(LOVABLE, llmMessages);
+      resp = await callGateway(FIREWORKS_API_KEY, llmMessages);
     } catch (e: any) {
       const msg = String(e?.message || e);
       if (msg.includes(" 429")) return json({ error: "Rate limited. Try again shortly." }, 429);
@@ -880,7 +880,7 @@ STRICT RULES — follow these every turn:
 
     if (pending_action_id) {
       try {
-        const final = await callGateway(LOVABLE, [
+        const final = await callGateway(FIREWORKS_API_KEY, [
           ...llmMessages,
           { role: "system", content: "Respond with ONE short sentence telling the user to review and approve the card. Do not restate the data." },
         ]);

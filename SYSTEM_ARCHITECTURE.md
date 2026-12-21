@@ -9,7 +9,7 @@ This document provides a comprehensive technical overview of the B2B SaaS applic
 The application follows a **Serverless / BaaS (Backend-as-a-Service)** architecture:
 - **Client**: Single Page Application (SPA) built with React.
 - **Backend**: Supabase (PostgreSQL, Auth, Edge Functions, Realtime).
-- **Infrastructure**: Hosted on Lovable Cloud (Netlify/Vercel under the hood for frontend, AWS for Supabase).
+- **Infrastructure**: Frontend and Supabase can be deployed independently on your hosting providers.
 
 ### Multi-Tenancy Model
 The system uses a **Shared Database, Shared Schema** multi-tenancy approach:
@@ -94,7 +94,7 @@ Located in `supabase/functions/`:
 ## 5. Migration Guide
 
 ### Database Migrations
-Migrations are managed via SQL files in `supabase/migrations/` (if using CLI) or applied directly via the SQL Editor in Lovable Cloud.
+Migrations are managed via SQL files in `supabase/migrations/` using the Supabase CLI or SQL Editor.
 
 **Workflow for Schema Changes:**
 1.  **Draft SQL**: Write SQL to `ALTER TABLE`, `CREATE TABLE`, or `CREATE POLICY`.
@@ -115,7 +115,7 @@ When migrating a new client to the system:
 
 ### Environment Promotion
 1.  **Code**: Changes pushed to the repository are automatically deployed to the Preview/Test environment.
-2.  **Publish**: Clicking "Publish" in Lovable promotes the build to the Production URL.
+2.  **Deploy**: Build and publish the frontend through the selected hosting provider.
 3.  **Database**: Schema changes must be manually applied to the Production database if they are destructive or new. Non-destructive changes are often safe, but always back up critical data.
 
 ---
@@ -131,7 +131,7 @@ When migrating a new client to the system:
   - *Common Cause*: Missing environment variables (`SUPABASE_SERVICE_ROLE_KEY`) or invalid payload structure.
 
 ### Backup Strategy
-- Lovable Cloud / Supabase performs daily backups.
+- Supabase performs backups according to the configured project backup policy.
 - For critical milestones, perform a manual database dump (`pg_dump`) if you have direct access, or use the "Backup" feature in the dashboard.
 
 ---

@@ -76,7 +76,7 @@ A **multi-tenant B2B SaaS ERP** for small-to-medium businesses. The same codebas
 | Lucide React | Icons | - |
 | Framer Motion | Not installed (consider for animations) | - |
 
-### Backend (Supabase / Lovable Cloud)
+### Backend (Supabase)
 | Technology | Purpose |
 |-----------|---------|
 | PostgreSQL 15+ | Database |
@@ -167,7 +167,7 @@ A **multi-tenant B2B SaaS ERP** for small-to-medium businesses. The same codebas
 │   │   ├── manage-user/        # User update/delete + company delete (super admin)
 │   │   ├── scan-invoice/       # AI-powered invoice OCR
 │   │   └── csv-import/         # Bulk data import
-│   └── migrations/             # ⚠️ READ-ONLY — managed by Lovable Cloud
+│   └── migrations/             # Managed through Supabase migrations
 ├── SYSTEM_ARCHITECTURE.md      # High-level architecture docs
 ├── ELECTRON_APP_SPECIFICATION.md  # Desktop app blueprint (future)
 └── DEVELOPER_HANDBOOK.md       # THIS FILE
@@ -523,7 +523,7 @@ Only admin/super_admin can change via Settings page. Updates both `companies.bus
 
 ## 10. Edge Functions (Backend)
 
-All in `supabase/functions/`. Auto-deployed by Lovable Cloud.
+All in `supabase/functions/`. Deploy with the Supabase CLI.
 
 ### `create-user/index.ts`
 - **Auth**: Requires `admin` or `super_admin` role
@@ -662,7 +662,7 @@ allocateBatchesFIFO(batches, requestedQuantity, existingCartQuantities)
 4. Add path to relevant `visiblePages` arrays in `BusinessContext.tsx`
 
 ### Adding a New Table
-1. Create migration via Lovable Cloud migration tool
+1. Create the migration through the Supabase CLI or SQL Editor
 2. Include `company_id uuid REFERENCES companies(id)` column
 3. Add RLS policies (view own + super_admin, modify for admin/pharmacist, insert for staff)
 4. Types auto-regenerate in `types.ts`
@@ -737,9 +737,9 @@ toast({ title: "Error", description: err.message, variant: "destructive" });
 
 ### Deployment
 - **Preview**: Auto-deploys on code changes
-- **Production**: Click "Publish" in Lovable
+- **Production**: Deploy through the selected frontend hosting provider
 - **Edge Functions**: Auto-deployed on file changes
-- **Database**: Migrations applied via Lovable Cloud migration tool
+- **Database**: Migrations applied with the Supabase CLI or SQL Editor
 
 ---
 
@@ -754,7 +754,7 @@ toast({ title: "Error", description: err.message, variant: "destructive" });
 **Fix**: Check `user_roles` table. Users can have multiple roles.
 
 ### Edge function returns 500
-**Check**: Edge function logs in Lovable Cloud  
+**Check**: Edge function logs in Supabase
 **Common**: Missing env vars, invalid JSON payload, AI gateway rate limits (429/402)
 
 ### Dashboard shows 0 for all stats

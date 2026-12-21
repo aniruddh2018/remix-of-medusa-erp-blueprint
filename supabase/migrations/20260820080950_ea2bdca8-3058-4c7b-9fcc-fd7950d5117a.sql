@@ -6,7 +6,7 @@
 --   2. gst_einvoice_credentials — per-company NIC API credentials (secrets;
 --      readable/writable only by the gst-einvoice edge function via the
 --      service role — NOT exposed to the browser client, same pattern as
---      TWILIO_API_KEY / LOVABLE_API_KEY used by supabase/functions/twilio-send)
+--      TWILIO_API_KEY used by supabase/functions/twilio-send)
 --   3. gst_einvoice_log — audit trail of every IRN / e-Way Bill API call
 -- ============================================================================
 

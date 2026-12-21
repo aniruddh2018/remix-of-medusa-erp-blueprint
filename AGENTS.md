@@ -27,7 +27,7 @@ Rules when working on this feature:
   - RBAC: check existing role checks in `src/contexts/AuthContext.tsx`
 - **Update this doc** at the bottom with your progress
 
-**Next Item to Implement**: Deploy all edge functions after setting `FIREWORKS_API_KEY` secret. Phase 1.2 code is complete (gateway migrated from Lovable to Fireworks).
+**Next Item to Implement**: Deploy all edge functions after setting the required provider secrets. Phase 1.2 code is complete.
 
 ## Pharma ERP Migration Engine (ACTIVE)
 

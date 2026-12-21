@@ -1,4 +1,4 @@
--- Consolidated migration: bring Lovable Cloud DB to parity with project code
+-- Consolidated migration: bring the database to parity with project code
 CREATE EXTENSION IF NOT EXISTS vector;
 CREATE EXTENSION IF NOT EXISTS pg_trgm;
 CREATE EXTENSION IF NOT EXISTS unaccent;
